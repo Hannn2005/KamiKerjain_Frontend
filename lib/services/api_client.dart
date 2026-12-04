@@ -48,9 +48,12 @@ class ApiClient {
     return _send(() => _client.get(_uri(path, query), headers: _headers()));
   }
 
-  Future<Map<String, dynamic>> post(String path, {Map<String, dynamic>? body}) {
-    return _send(() => _client.post(_uri(path),
-        headers: _headers(json: true), body: jsonEncode(body ?? {})));
+  Future<Map<String, dynamic>> post(String path,
+      {Map<String, dynamic>? body, Duration? timeout}) {
+    return _send(
+        () => _client.post(_uri(path),
+            headers: _headers(json: true), body: jsonEncode(body ?? {})),
+        timeout: timeout);
   }
 
   Future<Map<String, dynamic>> put(String path, {Map<String, dynamic>? body}) {
@@ -113,10 +116,11 @@ class ApiClient {
   }
 
   Future<Map<String, dynamic>> _send(
-      Future<http.Response> Function() request) async {
+      Future<http.Response> Function() request,
+      {Duration? timeout}) async {
     http.Response response;
     try {
-      response = await request().timeout(ApiConfig.timeout);
+      response = await request().timeout(timeout ?? ApiConfig.timeout);
     } on ApiException {
       rethrow;
     } catch (_) {
