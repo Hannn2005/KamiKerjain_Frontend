@@ -211,22 +211,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                         ),
                       ),
-                      const SizedBox(height: 12),
-                      TextButton(
-                        onPressed: () {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text('Fitur reset password akan segera hadir'),
-                            ),
-                          );
-                        },
-
-                        // remove this feature for later
-                        child: const Text(
-                          'Lupa password redirect ke gmail nanti ini',
-                          style: TextStyle(color: AppColors.biruNavy),
-                        ),
-                      ),
+   
                       const SizedBox(height: 14),
                       
                       // testing acc untuk login sementara nanti
