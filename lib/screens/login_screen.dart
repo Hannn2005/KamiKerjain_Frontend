@@ -214,7 +214,7 @@ class _LoginScreenState extends State<LoginScreen> {
    
                       const SizedBox(height: 14),
                       
-                      // testing acc untuk login sementara nanti
+                      // Daftar akun uji coba untuk demo/pengujian
                       Container(
                         margin: const EdgeInsets.symmetric(horizontal: 24),
                         padding: const EdgeInsets.all(12),
@@ -240,9 +240,9 @@ class _LoginScreenState extends State<LoginScreen> {
                               ],
                             ),
                             SizedBox(height: 6),
-                            Text('• Admin.   : admintest@gmail.com / 123456', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Colors.purple)),
+                            Text('• Admin    : admintest@gmail.com / 123456', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Colors.purple)),
                             Text('• Penyedia : buditest@gmail.com / 123456', style: TextStyle(fontSize: 11, color: Colors.deepOrange)),
-                            Text('• test@gmail.com / 123456', style: TextStyle(fontSize: 11, color: Colors.black87)),
+                            Text('• Customer : test@gmail.com / 123456', style: TextStyle(fontSize: 11, color: Colors.black87)),
                           ],
                         ),
                       ),

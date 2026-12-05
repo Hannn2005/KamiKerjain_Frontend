@@ -220,10 +220,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
     );
   }
 
-  // =========================
-  // WELCOME (belum ada chat)
-  // =========================
-
+  // Tampilan sambutan saat belum ada percakapan
   Widget _buildWelcome() {
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(20, 30, 20, 20),
@@ -279,10 +276,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
     );
   }
 
-  // =========================
-  // DAFTAR PESAN
-  // =========================
-
+  // Daftar pesan percakapan
   Widget _buildMessageList() {
     final itemCount = _messages.length + (_isSending ? 1 : 0);
 
@@ -412,10 +406,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
     );
   }
 
-  // =========================
-  // INPUT PESAN
-  // =========================
-
+  // Kolom input pesan
   Widget _buildInput() {
     return Container(
       padding: const EdgeInsets.all(8),
@@ -463,10 +454,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
     );
   }
 
-  // =========================
-  // KARTU SARAN
-  // =========================
-
+  // Kartu saran pertanyaan
   Widget _suggestionCard({
     required IconData icon,
     required String title,
