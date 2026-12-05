@@ -105,7 +105,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Gagal memilih berkas: $e'),
-          backgroundColor: Colors.red,
+          backgroundColor: AppColors.merahError,
         ),
       );
     }
@@ -207,14 +207,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Registrasi berhasil! Silakan login'),
-            backgroundColor: Colors.green,
+            backgroundColor: AppColors.hijauSukses,
           ),
         );
         Navigator.pop(context);
       }
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(errorMessage), backgroundColor: Colors.red),
+        SnackBar(content: Text(errorMessage), backgroundColor: AppColors.merahError),
       );
     }
   }

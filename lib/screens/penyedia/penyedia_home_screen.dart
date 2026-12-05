@@ -62,7 +62,7 @@ class _PenyediaHomeScreenState extends State<PenyediaHomeScreen> {
     } on ApiException catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(e.message), backgroundColor: Colors.red),
+        SnackBar(content: Text(e.message), backgroundColor: AppColors.merahError),
       );
     }
   }

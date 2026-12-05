@@ -247,7 +247,7 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
       case 'accepted': return Colors.blue;
       case 'in_progress': return AppColors.biruNavy;
       case 'completed': return AppColors.hijauSukses;
-      case 'rejected': return Colors.red;
+      case 'rejected': return AppColors.merahError;
       case 'cancelled': return Colors.grey;
       default: return Colors.grey;
     }
@@ -336,7 +336,7 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                   if (!mounted) return;
                   setState(() => _booking = updated);
                   messenger.showSnackBar(
-                    const SnackBar(content: Text('Review berhasil dikirim!'), backgroundColor: Colors.green),
+                    const SnackBar(content: Text('Review berhasil dikirim!'), backgroundColor: AppColors.hijauSukses),
                   );
                 } on ApiException catch (e) {
                   messenger.showSnackBar(

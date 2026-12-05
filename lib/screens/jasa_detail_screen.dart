@@ -38,7 +38,7 @@ class JasaDetailScreen extends StatelessWidget {
         ),
       );
     } on ApiException catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text(e.message), backgroundColor: Colors.red));
+      messenger.showSnackBar(SnackBar(content: Text(e.message), backgroundColor: AppColors.merahError));
     }
   }
 

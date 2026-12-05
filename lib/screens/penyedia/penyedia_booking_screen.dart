@@ -63,7 +63,7 @@ class _PenyediaBookingScreenState extends State<PenyediaBookingScreen> with Sing
       await _bookingService.updateBookingStatus(bookingId, status);
       messenger.showSnackBar(const SnackBar(content: Text('Status pesanan berhasil diperbarui')));
     } on ApiException catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text(e.message), backgroundColor: Colors.red));
+      messenger.showSnackBar(SnackBar(content: Text(e.message), backgroundColor: AppColors.merahError));
     }
     if (mounted) _loadBookings();
   }
@@ -91,7 +91,7 @@ class _PenyediaBookingScreenState extends State<PenyediaBookingScreen> with Sing
         ),
       );
     } on ApiException catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text(e.message), backgroundColor: Colors.red));
+      messenger.showSnackBar(SnackBar(content: Text(e.message), backgroundColor: AppColors.merahError));
     }
   }
 

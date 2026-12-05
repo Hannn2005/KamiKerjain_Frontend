@@ -173,7 +173,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Single
       builder: (ctx) => AlertDialog(
         title: Row(
           children: const [
-            Icon(Icons.picture_as_pdf, color: Colors.red),
+            Icon(Icons.picture_as_pdf, color: AppColors.merahError),
             SizedBox(width: 8),
             Text('Verifikasi Dokumen CV', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppColors.biruNavy)),
           ],
@@ -214,12 +214,12 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Single
               ),
               child: const Row(
                 children: [
-                  Icon(Icons.verified_user, color: Colors.green, size: 16),
+                  Icon(Icons.verified_user, color: AppColors.hijauSukses, size: 16),
                   SizedBox(width: 6),
                   Expanded(
                     child: Text(
                       'Telah terunggah & siap diverifikasi oleh Administrator.',
-                      style: TextStyle(color: Colors.green, fontSize: 11, fontWeight: FontWeight.w600),
+                      style: TextStyle(color: AppColors.hijauSukses, fontSize: 11, fontWeight: FontWeight.w600),
                     ),
                   ),
                 ],
@@ -311,7 +311,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Single
                     const SizedBox(width: 6),
                     CircleAvatar(
                       radius: 9,
-                      backgroundColor: Colors.red,
+                      backgroundColor: AppColors.merahError,
                       child: Text(
                         _pendingProviders.length.toString(),
                         style: const TextStyle(fontSize: 10, color: Colors.white, fontWeight: FontWeight.bold),

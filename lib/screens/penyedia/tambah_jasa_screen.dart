@@ -200,7 +200,7 @@ class _TambahJasaScreenState extends State<TambahJasaScreen> {
       if (!mounted) return;
       setState(() => _isSaving = false);
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(e.message), backgroundColor: Colors.red),
+        SnackBar(content: Text(e.message), backgroundColor: AppColors.merahError),
       );
       return;
     }

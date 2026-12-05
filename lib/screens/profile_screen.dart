@@ -178,20 +178,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
         padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
           color: isLogout
-              ? Colors.red.withOpacity(0.1)
+              ? AppColors.merahError.withOpacity(0.1)
               : AppColors.biruNavy.withOpacity(0.1),
           shape: BoxShape.circle,
         ),
         child: Icon(
           icon,
-          color: isLogout ? Colors.red : AppColors.biruNavy,
+          color: isLogout ? AppColors.merahError : AppColors.biruNavy,
           size: 24,
         ),
       ),
       title: Text(
         title,
         style: TextStyle(
-          color: isLogout ? Colors.red : Colors.black87,
+          color: isLogout ? AppColors.merahError : Colors.black87,
           fontWeight: FontWeight.w600,
           fontSize: 16,
         ),
@@ -289,7 +289,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               Navigator.pushNamedAndRemoveUntil(context, AppRoutes.login, (route) => false);
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.red,
+              backgroundColor: AppColors.merahError,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
             ),
             child: const Text('Keluar', style: TextStyle(color: Colors.white)),

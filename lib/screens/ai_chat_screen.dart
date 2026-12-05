@@ -115,7 +115,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
         TextPosition(offset: text.length),
       );
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(e.message), backgroundColor: Colors.red),
+        SnackBar(content: Text(e.message), backgroundColor: AppColors.merahError),
       );
     }
   }
@@ -150,7 +150,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
     } on ApiException catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(e.message), backgroundColor: Colors.red),
+        SnackBar(content: Text(e.message), backgroundColor: AppColors.merahError),
       );
     }
   }

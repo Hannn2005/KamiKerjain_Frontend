@@ -265,7 +265,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       child: Container(
                         padding: const EdgeInsets.all(2),
                         decoration: const BoxDecoration(
-                          color: Colors.red,
+                          color: AppColors.merahError,
                           shape: BoxShape.circle,
                         ),
                         constraints: const BoxConstraints(
