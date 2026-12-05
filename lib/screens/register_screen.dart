@@ -193,7 +193,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             ),
             content: const Text(
               'Terima kasih telah mendaftar sebagai mitra KamiKerjain.\n\n'
-              'Berkas CV dan portofolio Anda sedang dalam antrean verifikasi oleh Administrator. Akun Anda dapat digunakan setelah mendapatkan persetujuan (ACC) dari Admin.',
+              'Berkas CV dan portofolio Anda sedang dalam antrean verifikasi oleh Administrator. Akun Anda dapat digunakan setelah disetujui oleh Admin.',
             ),
             actions: [
               ElevatedButton(
@@ -613,7 +613,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                     SizedBox(width: 6),
                                     Expanded(
                                       child: Text(
-                                        'Akun mitra memerlukan persetujuan (ACC) Admin sebelum dapat mulai menjual jasa.',
+                                        'Akun mitra memerlukan persetujuan Admin sebelum dapat mulai menawarkan jasa.',
                                         style: TextStyle(
                                           fontSize: 11,
                                           color: Colors.black87,

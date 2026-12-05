@@ -99,14 +99,14 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Single
               Navigator.pop(ctx);
               try {
                 await _authService.approveProvider(provider.id);
-                _showSnack('Akun mitra "${provider.username}" BERHASIL DISETUJUI!', AppColors.hijauSukses);
+                _showSnack('Akun mitra "${provider.username}" berhasil disetujui', AppColors.hijauSukses);
               } on ApiException catch (e) {
                 _showSnack(e.message, AppColors.merahError);
               }
               _loadData();
             },
             style: ElevatedButton.styleFrom(backgroundColor: AppColors.hijauSukses),
-            child: const Text('Setujui (Approve)', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+            child: const Text('Setujui', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
           ),
         ],
       ),
@@ -292,7 +292,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Single
         actions: [
           IconButton(
             icon: const Icon(Icons.logout, color: Colors.white),
-            tooltip: 'Logout Admin',
+            tooltip: 'Keluar',
             onPressed: _handleLogout,
           ),
         ],
@@ -332,7 +332,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Single
               ? _buildError()
               : Column(
         children: [
-          // Stat summary banner
+          // Ringkasan statistik
           Container(
             padding: const EdgeInsets.all(12),
             color: Colors.white,
@@ -373,7 +373,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Single
     );
   }
 
-  // TAB 1: PENDING PROVIDERS
+  // Tab mitra menunggu verifikasi
   Widget _buildPendingTab() {
     if (_pendingProviders.isEmpty) {
       return Center(
@@ -419,7 +419,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Single
                         color: Colors.orange.withOpacity(0.15),
                         borderRadius: BorderRadius.circular(8),
                       ),
-                      child: const Text('Menunggu ACC', style: TextStyle(color: Colors.orange, fontWeight: FontWeight.bold, fontSize: 11)),
+                      child: const Text('Menunggu Verifikasi', style: TextStyle(color: Colors.orange, fontWeight: FontWeight.bold, fontSize: 11)),
                     ),
                   ],
                 ),
@@ -474,7 +474,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Single
                 const SizedBox(height: 12),
                 const Divider(),
 
-                // Actions: Reject & Approve
+                // Aksi: tolak atau setujui pendaftaran
                 Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
@@ -487,7 +487,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Single
                     ElevatedButton(
                       onPressed: () => _showApproveDialog(provider),
                       style: ElevatedButton.styleFrom(backgroundColor: AppColors.hijauSukses),
-                      child: const Text('Setujui Akun (ACC)', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                      child: const Text('Setujui Akun', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
                     ),
                   ],
                 ),
@@ -499,7 +499,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Single
     );
   }
 
-  // TAB 2: APPROVED PROVIDERS
+  // Tab mitra aktif
   Widget _buildApprovedTab() {
     return ListView.builder(
       padding: const EdgeInsets.all(16),
@@ -539,7 +539,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Single
     );
   }
 
-  // TAB 3: ALL USERS
+  // Tab semua pengguna
   Widget _buildAllUsersTab() {
     return ListView.builder(
       padding: const EdgeInsets.all(16),
