@@ -211,41 +211,6 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                         ),
                       ),
-   
-                      const SizedBox(height: 14),
-                      
-                      // Daftar akun uji coba untuk demo/pengujian
-                      Container(
-                        margin: const EdgeInsets.symmetric(horizontal: 24),
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: AppColors.biruNavy.withAlpha(5),
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: AppColors.biruNavy.withValues(alpha: 0.12)),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: const [
-                            Row(
-                              children: [
-                                SizedBox(width: 6),
-                                Text(
-                                  'Test akun :',
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 12,
-                                    color: AppColors.biruNavy,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            SizedBox(height: 6),
-                            Text('• Admin    : admintest@gmail.com / 123456', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Colors.purple)),
-                            Text('• Penyedia : buditest@gmail.com / 123456', style: TextStyle(fontSize: 11, color: Colors.deepOrange)),
-                            Text('• Customer : test@gmail.com / 123456', style: TextStyle(fontSize: 11, color: Colors.black87)),
-                          ],
-                        ),
-                      ),
                       const SizedBox(height: 24),
                     ],
                   ),
