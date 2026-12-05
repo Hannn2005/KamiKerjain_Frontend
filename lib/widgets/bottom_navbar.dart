@@ -17,7 +17,7 @@ class BottomNavbar extends StatelessWidget {
       selectedIndex: selectedIndex,
       onDestinationSelected: onItemTapped,
       backgroundColor: AppColors.putih,
-      indicatorColor: AppColors.kuningLogo.withOpacity(0.3),
+      indicatorColor: AppColors.kuningLogo.withValues(alpha: 0.3),
       destinations: const [
         NavigationDestination(
           icon: Icon(Icons.home_outlined),

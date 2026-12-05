@@ -453,7 +453,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Single
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                       decoration: BoxDecoration(
-                        color: Colors.orange.withOpacity(0.15),
+                        color: Colors.orange.withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: const Text('Menunggu Verifikasi', style: TextStyle(color: Colors.orange, fontWeight: FontWeight.bold, fontSize: 11)),
@@ -624,7 +624,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Single
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     decoration: BoxDecoration(
-                      color: roleColor.withOpacity(0.15),
+                      color: roleColor.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(

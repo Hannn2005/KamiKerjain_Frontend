@@ -186,7 +186,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             onPressed: _isLoading ? null : _handleLogin,
                             style: ElevatedButton.styleFrom(
                               backgroundColor: AppColors.biruNavy,
-                              disabledBackgroundColor: AppColors.biruNavy.withOpacity(0.6),
+                              disabledBackgroundColor: AppColors.biruNavy.withValues(alpha: 0.6),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(30.0),
                               ),
@@ -221,7 +221,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         decoration: BoxDecoration(
                           color: AppColors.biruNavy.withAlpha(5),
                           borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: AppColors.biruNavy.withOpacity(0.12)),
+                          border: Border.all(color: AppColors.biruNavy.withValues(alpha: 0.12)),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,

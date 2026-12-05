@@ -287,7 +287,7 @@ class _PenyediaBookingScreenState extends State<PenyediaBookingScreen> with Sing
                   Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: AppColors.biruMuda.withOpacity(0.4),
+                      color: AppColors.biruMuda.withValues(alpha: 0.4),
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: Column(

@@ -236,7 +236,7 @@ class _TambahJasaScreenState extends State<TambahJasaScreen> {
                   decoration: BoxDecoration(
                     color: AppColors.biruMuda,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: AppColors.biruNavy.withOpacity(0.3)),
+                    border: Border.all(color: AppColors.biruNavy.withValues(alpha: 0.3)),
                     image: _newImageBytes != null
                         ? DecorationImage(image: MemoryImage(_newImageBytes!), fit: BoxFit.cover)
                         : ((widget.jasaToEdit?.imageUrl ?? '').isNotEmpty

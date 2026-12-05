@@ -423,10 +423,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           ),
                           padding: const EdgeInsets.all(14),
                           decoration: BoxDecoration(
-                            color: AppColors.biruMuda.withOpacity(0.35),
+                            color: AppColors.biruMuda.withValues(alpha: 0.35),
                             borderRadius: BorderRadius.circular(14),
                             border: Border.all(
-                              color: AppColors.biruNavy.withOpacity(0.2),
+                              color: AppColors.biruNavy.withValues(alpha: 0.2),
                             ),
                           ),
                           child: Column(
@@ -514,7 +514,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                     border: Border.all(
                                       color: _uploadedCvName != null
                                           ? AppColors.hijauSukses
-                                          : AppColors.biruNavy.withOpacity(0.3),
+                                          : AppColors.biruNavy.withValues(alpha: 0.3),
                                       width: 1.5,
                                     ),
                                   ),
@@ -696,7 +696,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                   ? AppColors.kuningLogo
                                   : AppColors.biruNavy,
                               disabledBackgroundColor: AppColors.biruNavy
-                                  .withOpacity(0.6),
+                                  .withValues(alpha: 0.6),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(30.0),
                               ),

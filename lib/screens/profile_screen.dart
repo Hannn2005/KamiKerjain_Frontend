@@ -124,7 +124,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
               decoration: BoxDecoration(
-                color: AppColors.kuningLogo.withOpacity(0.2),
+                color: AppColors.kuningLogo.withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Text(
@@ -178,8 +178,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
         padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
           color: isLogout
-              ? AppColors.merahError.withOpacity(0.1)
-              : AppColors.biruNavy.withOpacity(0.1),
+              ? AppColors.merahError.withValues(alpha: 0.1)
+              : AppColors.biruNavy.withValues(alpha: 0.1),
           shape: BoxShape.circle,
         ),
         child: Icon(

@@ -196,7 +196,7 @@ class _TransactionListState extends State<_TransactionList> {
                       Expanded(child: Text(b.jasaTitle, style: const TextStyle(fontWeight: FontWeight.bold))),
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                        decoration: BoxDecoration(color: statusColor.withOpacity(0.1), borderRadius: BorderRadius.circular(12)),
+                        decoration: BoxDecoration(color: statusColor.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(12)),
                         child: Text(getStatusLabel(b.status), style: TextStyle(color: statusColor, fontSize: 12, fontWeight: FontWeight.bold)),
                       ),
                     ],

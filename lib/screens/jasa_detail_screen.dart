@@ -63,7 +63,7 @@ class JasaDetailScreen extends StatelessWidget {
               background: (jasa.imageUrl != null && jasa.imageUrl!.isNotEmpty)
                   ? JasaImage(url: jasa.imageUrl, width: double.infinity, height: 250)
                   : Container(
-                      color: AppColors.biruNavy.withOpacity(0.8),
+                      color: AppColors.biruNavy.withValues(alpha: 0.8),
                       child: const Center(child: Icon(Icons.build, size: 80, color: Colors.white38)),
                     ),
             ),
@@ -84,7 +84,7 @@ class JasaDetailScreen extends StatelessWidget {
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                             decoration: BoxDecoration(
-                              color: AppColors.kuningLogo.withOpacity(0.2),
+                              color: AppColors.kuningLogo.withValues(alpha: 0.2),
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Text(
@@ -148,9 +148,9 @@ class JasaDetailScreen extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: AppColors.biruMuda.withOpacity(0.5),
+                      color: AppColors.biruMuda.withValues(alpha: 0.5),
                       borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: AppColors.biruNavy.withOpacity(0.2)),
+                      border: Border.all(color: AppColors.biruNavy.withValues(alpha: 0.2)),
                     ),
                     child: const Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
