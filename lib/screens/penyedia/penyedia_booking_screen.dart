@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:kami_kerjain/models/booking_model.dart';
-import 'package:kami_kerjain/services/auth_service.dart';
 import 'package:kami_kerjain/services/booking_service.dart';
 import 'package:kami_kerjain/services/chat_service.dart';
 import 'package:kami_kerjain/services/api_client.dart';
@@ -18,7 +17,6 @@ class PenyediaBookingScreen extends StatefulWidget {
 class _PenyediaBookingScreenState extends State<PenyediaBookingScreen> with SingleTickerProviderStateMixin {
   late TabController _tabController;
   final BookingService _bookingService = BookingService();
-  final AuthService _authService = AuthService();
   List<BookingModel> myBookings = [];
   bool _isLoading = true;
   String? _error;

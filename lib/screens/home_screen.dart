@@ -10,7 +10,6 @@ import '../utils/routes.dart';
 import '../utils/helpers.dart';
 import '../widgets/jasa_image.dart';
 import 'jasa_detail_screen.dart';
-import '../widgets/ai_floating_button.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});

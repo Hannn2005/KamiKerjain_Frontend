@@ -42,7 +42,7 @@ class TransactionScreen extends StatelessWidget {
 
 class _TransactionList extends StatefulWidget {
   final String type;
-  const _TransactionList({super.key, required this.type});
+  const _TransactionList({required this.type});
 
   @override
   State<_TransactionList> createState() => _TransactionListState();
