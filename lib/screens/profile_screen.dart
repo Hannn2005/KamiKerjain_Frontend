@@ -138,13 +138,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 if (mounted) setState(() {});
               },
             ),
-            // if (user.role == 'penyedia')
-            //   _buildProfileMenu(
-            //     context,
-            //     icon: Icons.document_scanner_outlined,
-            //     title: 'AI Resume Reviewer',
-            //     onTap: () => Navigator.pushNamed(context, AppRoutes.aiResume),
-            //   ),
             _buildProfileMenu(
               context,
               icon: Icons.history,
