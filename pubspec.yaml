@@ -1,5 +1,5 @@
 name: kami_kerjain
-description: "A new Flutter project."
+description: "Aplikasi marketplace jasa berbasis Flutter untuk pemesanan layanan, chat, notifikasi, dan asisten AI."
 
 publish_to: 'none'
 version: 1.0.0+1
