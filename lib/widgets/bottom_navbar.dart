@@ -22,7 +22,7 @@ class BottomNavbar extends StatelessWidget {
         NavigationDestination(
           icon: Icon(Icons.home_outlined),
           selectedIcon: Icon(Icons.home, color: AppColors.biruNavy),
-          label: 'Home',
+          label: 'Beranda',
         ),
         NavigationDestination(
           icon: Icon(Icons.chat_bubble_outline),
@@ -37,7 +37,7 @@ class BottomNavbar extends StatelessWidget {
         NavigationDestination(
           icon: Icon(Icons.person_outline),
           selectedIcon: Icon(Icons.person, color: AppColors.biruNavy),
-          label: 'Profile',
+          label: 'Profil',
         ),
       ],
     );

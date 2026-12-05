@@ -52,7 +52,7 @@ class _PenyediaMainLayoutState extends State<PenyediaMainLayout> {
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.person),
-            label: 'Profile',
+            label: 'Profil',
           ),
         ],
       ),

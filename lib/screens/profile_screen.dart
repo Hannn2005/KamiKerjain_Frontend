@@ -32,7 +32,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final user = AuthService().currentUser;
 
     if (user == null) {
-      return const Scaffold(body: Center(child: Text('User not found')));
+      return const Scaffold(body: Center(child: Text('Pengguna tidak ditemukan')));
     }
 
     return Scaffold(
@@ -41,7 +41,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         backgroundColor: AppColors.biruNavy,
         elevation: 0,
         title: const Text(
-          'Profile',
+          'Profil',
           style: TextStyle(
             color: AppColors.putih,
             fontWeight: FontWeight.bold,
