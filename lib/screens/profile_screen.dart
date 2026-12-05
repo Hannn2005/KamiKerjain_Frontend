@@ -27,6 +27,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
     }
   }
 
+  Future<void> _openEditProfile() async {
+    await Navigator.pushNamed(context, AppRoutes.editProfile);
+    if (mounted) setState(() {});
+  }
+
   @override
   Widget build(BuildContext context) {
     final user = AuthService().currentUser;
@@ -54,44 +59,47 @@ class _ProfileScreenState extends State<ProfileScreen> {
           children: [
             const SizedBox(height: 30),
             Center(
-              child: Stack(
-                children: [
-                  CircleAvatar(
-                    radius: 55,
-                    backgroundColor: AppColors.kuningLogo,
-                    child: CircleAvatar(
-                      radius: 51,
-                      backgroundColor: AppColors.putih,
-                      backgroundImage: (user.profileImage != null && user.profileImage!.isNotEmpty)
-                          ? NetworkImage(user.profileImage!)
-                          : null,
-                      child: (user.profileImage != null && user.profileImage!.isNotEmpty)
-                          ? null
-                          : Text(
-                              user.username.isNotEmpty ? user.username[0].toUpperCase() : 'U',
-                              style: const TextStyle(fontSize: 40, fontWeight: FontWeight.bold, color: AppColors.biruNavy),
-                            ),
-                    ),
-                  ),
-                  Positioned(
-                    bottom: 0,
-                    right: 0,
-                    child: Container(
-                      height: 35,
-                      width: 35,
-                      decoration: BoxDecoration(
-                        color: AppColors.kuningLogo,
-                        shape: BoxShape.circle,
-                        border: Border.all(color: AppColors.putih, width: 2),
-                      ),
-                      child: const Icon(
-                        Icons.edit,
-                        color: AppColors.biruNavy,
-                        size: 20,
+              child: GestureDetector(
+                onTap: _openEditProfile,
+                child: Stack(
+                  children: [
+                    CircleAvatar(
+                      radius: 55,
+                      backgroundColor: AppColors.kuningLogo,
+                      child: CircleAvatar(
+                        radius: 51,
+                        backgroundColor: AppColors.putih,
+                        backgroundImage: (user.profileImage != null && user.profileImage!.isNotEmpty)
+                            ? NetworkImage(user.profileImage!)
+                            : null,
+                        child: (user.profileImage != null && user.profileImage!.isNotEmpty)
+                            ? null
+                            : Text(
+                                user.username.isNotEmpty ? user.username[0].toUpperCase() : 'U',
+                                style: const TextStyle(fontSize: 40, fontWeight: FontWeight.bold, color: AppColors.biruNavy),
+                              ),
                       ),
                     ),
-                  ),
-                ],
+                    Positioned(
+                      bottom: 0,
+                      right: 0,
+                      child: Container(
+                        height: 35,
+                        width: 35,
+                        decoration: BoxDecoration(
+                          color: AppColors.kuningLogo,
+                          shape: BoxShape.circle,
+                          border: Border.all(color: AppColors.putih, width: 2),
+                        ),
+                        child: const Icon(
+                          Icons.edit,
+                          color: AppColors.biruNavy,
+                          size: 20,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
             const SizedBox(height: 16),
@@ -133,10 +141,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               context,
               icon: Icons.person_outline,
               title: 'Informasi Akun',
-              onTap: () async {
-                await Navigator.pushNamed(context, AppRoutes.editProfile);
-                if (mounted) setState(() {});
-              },
+              onTap: _openEditProfile,
             ),
             _buildProfileMenu(
               context,
