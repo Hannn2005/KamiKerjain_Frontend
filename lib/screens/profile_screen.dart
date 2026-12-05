@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../utils/colors.dart';
 import '../utils/routes.dart';
 import '../services/auth_service.dart';
+import 'ai_chat_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -153,11 +154,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               context,
               icon: Icons.help_outline,
               title: 'Pusat Bantuan',
-              onTap: () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Pusat Bantuan belum tersedia')),
-                );
-              },
+              onTap: () => _showHelpDialog(context, user.role),
             ),
             const Divider(thickness: 1, color: Colors.black12),
             _buildProfileMenu(
@@ -207,6 +204,69 @@ class _ProfileScreenState extends State<ProfileScreen> {
         color: Colors.grey,
       ),
       onTap: onTap,
+    );
+  }
+
+  void _showHelpDialog(BuildContext context, String role) {
+    final isPenyedia = role == 'penyedia';
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text(
+          'Pusat Bantuan',
+          style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.biruNavy),
+        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                isPenyedia ? 'Panduan Penyedia Jasa:' : 'Panduan Pelanggan:',
+                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                isPenyedia
+                    ? '1. Kelola daftar layanan dan opsi tambahan melalui tab Jasa Saya.\n'
+                      '2. Terima atau tolak pesanan masuk melalui tab Booking.\n'
+                      '3. Perbarui status pekerjaan agar pelanggan mendapat notifikasi.'
+                    : '1. Pilih layanan di Beranda atau gunakan menu Cari.\n'
+                      '2. Diskusikan detail kebutuhan lewat fitur Chat sebelum memesan.\n'
+                      '3. Pesanan masih dapat dibatalkan selama statusnya Menunggu.',
+                style: const TextStyle(fontSize: 13, height: 1.45),
+              ),
+              const SizedBox(height: 12),
+              const Text(
+                'Kendala akun atau transaksi dapat dilaporkan ke support@kamikerjain.id.',
+                style: TextStyle(fontSize: 12, color: AppColors.abuText),
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          if (role == 'customer')
+            TextButton(
+              onPressed: () {
+                Navigator.pop(ctx);
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const AiChatScreen()),
+                );
+              },
+              child: const Text('Tanya Kami AI', style: TextStyle(color: AppColors.biruNavy)),
+            ),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(ctx),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.biruNavy,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+            ),
+            child: const Text('Tutup', style: TextStyle(color: AppColors.putih)),
+          ),
+        ],
+      ),
     );
   }
 
