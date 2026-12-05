@@ -373,26 +373,63 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Single
     );
   }
 
+  Widget _buildEmptyTab({
+    required IconData icon,
+    required Color iconColor,
+    required String title,
+    String? subtitle,
+  }) {
+    return RefreshIndicator(
+      onRefresh: _loadData,
+      child: ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        children: [
+          const SizedBox(height: 120),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(icon, size: 64, color: iconColor),
+                const SizedBox(height: 12),
+                Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                ),
+                if (subtitle != null) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    subtitle,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(color: AppColors.abuText, fontSize: 13),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   // Tab mitra menunggu verifikasi
   Widget _buildPendingTab() {
     if (_pendingProviders.isEmpty) {
-      return Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: const [
-            Icon(Icons.check_circle_outline, size: 64, color: AppColors.hijauSukses),
-            SizedBox(height: 12),
-            Text('Semua Pengajuan Telah Ditinjau!', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-            SizedBox(height: 4),
-            Text('Tidak ada calon penyedia jasa yang menunggu verifikasi.', style: TextStyle(color: AppColors.abuText, fontSize: 13)),
-          ],
-        ),
+      return _buildEmptyTab(
+        icon: Icons.check_circle_outline,
+        iconColor: AppColors.hijauSukses,
+        title: 'Semua Pengajuan Telah Ditinjau!',
+        subtitle: 'Tidak ada calon penyedia jasa yang menunggu verifikasi.',
       );
     }
 
-    return ListView.builder(
-      padding: const EdgeInsets.all(16),
-      itemCount: _pendingProviders.length,
+    return RefreshIndicator(
+      onRefresh: _loadData,
+      child: ListView.builder(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: const EdgeInsets.all(16),
+        itemCount: _pendingProviders.length,
       itemBuilder: (context, index) {
         final provider = _pendingProviders[index];
         return Card(
@@ -496,92 +533,118 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Single
           ),
         );
       },
+      ),
     );
   }
 
   // Tab mitra aktif
   Widget _buildApprovedTab() {
-    return ListView.builder(
-      padding: const EdgeInsets.all(16),
-      itemCount: _approvedProviders.length,
-      itemBuilder: (context, index) {
-        final p = _approvedProviders[index];
-        return Card(
-          margin: const EdgeInsets.only(bottom: 10),
-          child: ListTile(
-            leading: CircleAvatar(
-              backgroundColor: AppColors.kuningLogo,
-              child: Text(
-                p.username.isNotEmpty ? p.username[0].toUpperCase() : 'M',
-                style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.biruNavy),
+    if (_approvedProviders.isEmpty) {
+      return _buildEmptyTab(
+        icon: Icons.storefront_outlined,
+        iconColor: AppColors.abuText,
+        title: 'Belum ada mitra aktif',
+        subtitle: 'Mitra yang sudah disetujui akan muncul di sini.',
+      );
+    }
+
+    return RefreshIndicator(
+      onRefresh: _loadData,
+      child: ListView.builder(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: const EdgeInsets.all(16),
+        itemCount: _approvedProviders.length,
+        itemBuilder: (context, index) {
+          final p = _approvedProviders[index];
+          return Card(
+            margin: const EdgeInsets.only(bottom: 10),
+            child: ListTile(
+              leading: CircleAvatar(
+                backgroundColor: AppColors.kuningLogo,
+                child: Text(
+                  p.username.isNotEmpty ? p.username[0].toUpperCase() : 'M',
+                  style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.biruNavy),
+                ),
+              ),
+              title: Text(p.username, style: const TextStyle(fontWeight: FontWeight.bold)),
+              subtitle: Text('${p.category ?? "Penyedia Jasa"} • ${p.email}'),
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Chip(
+                    label: Text('Aktif', style: TextStyle(color: Colors.white, fontSize: 11)),
+                    backgroundColor: AppColors.hijauSukses,
+                    visualDensity: VisualDensity.compact,
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.delete_outline, color: AppColors.merahError),
+                    tooltip: 'Hapus pengguna',
+                    onPressed: () => _showDeleteUserDialog(p),
+                  ),
+                ],
               ),
             ),
-            title: Text(p.username, style: const TextStyle(fontWeight: FontWeight.bold)),
-            subtitle: Text('${p.category ?? "Penyedia Jasa"} • ${p.email}'),
-            trailing: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Chip(
-                  label: Text('Aktif', style: TextStyle(color: Colors.white, fontSize: 11)),
-                  backgroundColor: AppColors.hijauSukses,
-                  visualDensity: VisualDensity.compact,
-                ),
-                IconButton(
-                  icon: const Icon(Icons.delete_outline, color: AppColors.merahError),
-                  tooltip: 'Hapus pengguna',
-                  onPressed: () => _showDeleteUserDialog(p),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 
   // Tab semua pengguna
   Widget _buildAllUsersTab() {
-    return ListView.builder(
-      padding: const EdgeInsets.all(16),
-      itemCount: _allUsers.length,
-      itemBuilder: (context, index) {
-        final u = _allUsers[index];
-        Color roleColor = Colors.grey;
-        if (u.role == 'admin') roleColor = Colors.purple;
-        if (u.role == 'penyedia') roleColor = AppColors.biruNavy;
-        if (u.role == 'customer') roleColor = AppColors.kuningLogo;
+    if (_allUsers.isEmpty) {
+      return _buildEmptyTab(
+        icon: Icons.people_outline,
+        iconColor: AppColors.abuText,
+        title: 'Belum ada pengguna terdaftar',
+      );
+    }
 
-        return Card(
-          margin: const EdgeInsets.only(bottom: 8),
-          child: ListTile(
-            title: Text(u.username, style: const TextStyle(fontWeight: FontWeight.bold)),
-            subtitle: Text('${u.email} • Status: ${u.status.toUpperCase()}'),
-            trailing: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: roleColor.withOpacity(0.15),
-                    borderRadius: BorderRadius.circular(8),
+    return RefreshIndicator(
+      onRefresh: _loadData,
+      child: ListView.builder(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: const EdgeInsets.all(16),
+        itemCount: _allUsers.length,
+        itemBuilder: (context, index) {
+          final u = _allUsers[index];
+          Color roleColor = Colors.grey;
+          if (u.role == 'admin') roleColor = Colors.purple;
+          if (u.role == 'penyedia') roleColor = AppColors.biruNavy;
+          if (u.role == 'customer') roleColor = AppColors.kuningLogo;
+
+          return Card(
+            margin: const EdgeInsets.only(bottom: 8),
+            child: ListTile(
+              title: Text(u.username, style: const TextStyle(fontWeight: FontWeight.bold)),
+              subtitle: Text('${u.email} • Status: ${u.status.toUpperCase()}'),
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: roleColor.withOpacity(0.15),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Text(
+                      u.role.toUpperCase(),
+                      style: TextStyle(color: roleColor, fontWeight: FontWeight.bold, fontSize: 11),
+                    ),
                   ),
-                  child: Text(
-                    u.role.toUpperCase(),
-                    style: TextStyle(color: roleColor, fontWeight: FontWeight.bold, fontSize: 11),
-                  ),
-                ),
-                // Akun admin tidak bisa dihapus
-                if (u.role != 'admin')
-                  IconButton(
-                    icon: const Icon(Icons.delete_outline, color: AppColors.merahError),
-                    tooltip: 'Hapus pengguna',
-                    onPressed: () => _showDeleteUserDialog(u),
-                  ),
-              ],
+                  // Akun admin tidak bisa dihapus
+                  if (u.role != 'admin')
+                    IconButton(
+                      icon: const Icon(Icons.delete_outline, color: AppColors.merahError),
+                      tooltip: 'Hapus pengguna',
+                      onPressed: () => _showDeleteUserDialog(u),
+                    ),
+                ],
+              ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 }
