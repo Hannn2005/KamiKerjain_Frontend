@@ -6,7 +6,7 @@ import '../utils/helpers.dart';
 class PaymentScreen extends StatefulWidget {
   final BookingModel booking;
 
-  const PaymentScreen({Key? key, required this.booking}) : super(key: key);
+  const PaymentScreen({super.key, required this.booking});
 
   @override
   _PaymentScreenState createState() => _PaymentScreenState();

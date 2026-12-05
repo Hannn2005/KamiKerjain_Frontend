@@ -15,11 +15,11 @@ class ChatDetailScreen extends StatefulWidget {
   final String receiverId;
 
   const ChatDetailScreen({
-    Key? key,
+    super.key,
     required this.chatRoomId,
     required this.otherUserName,
     required this.receiverId,
-  }) : super(key: key);
+  });
 
   @override
   _ChatDetailScreenState createState() => _ChatDetailScreenState();

@@ -7,7 +7,7 @@ import 'profile_screen.dart';
 import '../widgets/ai_floating_button.dart';
 
 class MainLayout extends StatefulWidget {
-  const MainLayout({Key? key}) : super(key: key);
+  const MainLayout({super.key});
 
   @override
   State<MainLayout> createState() => _MainLayoutState();

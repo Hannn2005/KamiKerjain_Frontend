@@ -9,7 +9,7 @@ import 'package:kami_kerjain/utils/helpers.dart';
 import 'package:kami_kerjain/screens/penyedia/tambah_jasa_screen.dart';
 
 class KelolaJasaScreen extends StatefulWidget {
-  const KelolaJasaScreen({Key? key}) : super(key: key);
+  const KelolaJasaScreen({super.key});
 
   @override
   _KelolaJasaScreenState createState() => _KelolaJasaScreenState();

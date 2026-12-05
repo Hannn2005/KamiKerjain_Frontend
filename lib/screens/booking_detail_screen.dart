@@ -7,7 +7,7 @@ import '../services/api_client.dart';
 
 class BookingDetailScreen extends StatefulWidget {
   final BookingModel booking;
-  const BookingDetailScreen({Key? key, required this.booking}) : super(key: key);
+  const BookingDetailScreen({super.key, required this.booking});
 
   @override
   State<BookingDetailScreen> createState() => _BookingDetailScreenState();

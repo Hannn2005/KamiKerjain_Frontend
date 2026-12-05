@@ -12,7 +12,7 @@ import 'package:kami_kerjain/utils/helpers.dart';
 class TambahJasaScreen extends StatefulWidget {
   final JasaModel? jasaToEdit;
 
-  const TambahJasaScreen({Key? key, this.jasaToEdit}) : super(key: key);
+  const TambahJasaScreen({super.key, this.jasaToEdit});
 
   @override
   _TambahJasaScreenState createState() => _TambahJasaScreenState();

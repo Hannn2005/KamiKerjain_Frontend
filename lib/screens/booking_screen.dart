@@ -10,7 +10,7 @@ import 'payment_screen.dart';
 class BookingScreen extends StatefulWidget {
   final JasaModel jasa;
 
-  const BookingScreen({Key? key, required this.jasa}) : super(key: key);
+  const BookingScreen({super.key, required this.jasa});
 
   @override
   _BookingScreenState createState() => _BookingScreenState();

@@ -7,7 +7,7 @@ import '../services/booking_service.dart';
 import 'booking_detail_screen.dart';
 
 class TransactionScreen extends StatelessWidget {
-  const TransactionScreen({Key? key}) : super(key: key);
+  const TransactionScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +42,7 @@ class TransactionScreen extends StatelessWidget {
 
 class _TransactionList extends StatefulWidget {
   final String type;
-  const _TransactionList({Key? key, required this.type}) : super(key: key);
+  const _TransactionList({super.key, required this.type});
 
   @override
   State<_TransactionList> createState() => _TransactionListState();

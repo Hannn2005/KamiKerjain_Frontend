@@ -9,7 +9,7 @@ import 'package:kami_kerjain/utils/helpers.dart';
 import 'package:kami_kerjain/screens/chat_detail_screen.dart';
 
 class PenyediaBookingScreen extends StatefulWidget {
-  const PenyediaBookingScreen({Key? key}) : super(key: key);
+  const PenyediaBookingScreen({super.key});
 
   @override
   _PenyediaBookingScreenState createState() => _PenyediaBookingScreenState();

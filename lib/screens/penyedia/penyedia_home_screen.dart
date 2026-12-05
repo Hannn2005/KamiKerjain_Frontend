@@ -11,7 +11,7 @@ import 'package:kami_kerjain/utils/helpers.dart';
 import 'package:kami_kerjain/screens/penyedia/tambah_jasa_screen.dart';
 
 class PenyediaHomeScreen extends StatefulWidget {
-  const PenyediaHomeScreen({Key? key}) : super(key: key);
+  const PenyediaHomeScreen({super.key});
 
   @override
   _PenyediaHomeScreenState createState() => _PenyediaHomeScreenState();

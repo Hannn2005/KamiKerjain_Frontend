@@ -6,7 +6,7 @@ import 'package:kami_kerjain/screens/profile_screen.dart';
 import 'package:kami_kerjain/utils/colors.dart';
 
 class PenyediaMainLayout extends StatefulWidget {
-  const PenyediaMainLayout({Key? key}) : super(key: key);
+  const PenyediaMainLayout({super.key});
 
   @override
   _PenyediaMainLayoutState createState() => _PenyediaMainLayoutState();

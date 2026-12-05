@@ -9,13 +9,13 @@ class JasaImage extends StatelessWidget {
   final double iconSize;
 
   const JasaImage({
-    Key? key,
+    super.key,
     required this.url,
     this.width,
     this.height,
     this.borderRadius = BorderRadius.zero,
     this.iconSize = 40,
-  }) : super(key: key);
+  });
 
   Widget _placeholder() => Container(
         width: width,

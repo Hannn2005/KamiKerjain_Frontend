@@ -12,7 +12,7 @@ import '../widgets/jasa_image.dart';
 class JasaDetailScreen extends StatelessWidget {
   final JasaModel jasa;
 
-  const JasaDetailScreen({Key? key, required this.jasa}) : super(key: key);
+  const JasaDetailScreen({super.key, required this.jasa});
 
   Future<void> _openChat(BuildContext context) async {
     final me = AuthService().currentUser;

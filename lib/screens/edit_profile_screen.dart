@@ -6,7 +6,7 @@ import 'package:kami_kerjain/services/auth_service.dart';
 import 'package:kami_kerjain/utils/colors.dart';
 
 class EditProfileScreen extends StatefulWidget {
-  const EditProfileScreen({Key? key}) : super(key: key);
+  const EditProfileScreen({super.key});
 
   @override
   _EditProfileScreenState createState() => _EditProfileScreenState();
