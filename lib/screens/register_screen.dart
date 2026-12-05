@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../utils/colors.dart';
+import '../utils/constants.dart';
 import '../widgets/custom_textfield.dart';
 import '../widgets/auth_footer.dart';
 
@@ -31,16 +32,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
   String? _selectedCategory = 'Teknologi & IT';
   String? _uploadedCvName; // Nama file CV yang diunggah
   Uint8List? _cvBytes; // Isi file CV yang dipilih
-
-  final List<String> _categories = [
-    'Tugas & Akademik',
-    'Desain & Multimedia',
-    'Teknologi & IT',
-    'Penulisan & Konten',
-    'Jasa Rumah Tangga',
-    'Les & Bimbingan',
-    'Lainnya',
-  ];
 
   String _selectedRole = 'customer';
   bool _isLoading = false;
@@ -474,7 +465,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                     vertical: 12,
                                   ),
                                 ),
-                                items: _categories
+                                items: AppConstants.serviceCategories
                                     .map(
                                       (c) => DropdownMenuItem(
                                         value: c,

@@ -5,6 +5,7 @@ import '../services/auth_service.dart';
 import '../services/api_client.dart';
 import '../services/notification_service.dart';
 import '../utils/colors.dart';
+import '../utils/constants.dart';
 import '../utils/routes.dart';
 import '../utils/helpers.dart';
 import '../widgets/jasa_image.dart';
@@ -20,16 +21,6 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   String _selectedCategory = 'Semua';
-  final List<String> _categories = [
-    'Semua',
-    'Tugas & Akademik',
-    'Desain & Multimedia',
-    'Teknologi & IT',
-    'Penulisan & Konten',
-    'Jasa Rumah Tangga',
-    'Les & Bimbingan',
-    'Lainnya'
-  ];
 
   List<JasaModel> _jasaList = [];
   bool _isLoading = true;
@@ -344,9 +335,9 @@ class _HomeScreenState extends State<HomeScreen> {
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 12),
-              itemCount: _categories.length,
+              itemCount: AppConstants.filterCategories.length,
               itemBuilder: (context, index) {
-                final category = _categories[index];
+                final category = AppConstants.filterCategories[index];
                 final isSelected = category == _selectedCategory;
                 return Padding(
                   padding: const EdgeInsets.only(right: 8),

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../utils/colors.dart';
+import '../utils/constants.dart';
 import '../utils/helpers.dart';
 import '../models/jasa_model.dart';
 import '../services/jasa_service.dart';
@@ -16,7 +17,6 @@ class SearchScreen extends StatefulWidget {
 
 class _SearchScreenState extends State<SearchScreen> {
   final TextEditingController _searchController = TextEditingController();
-  final List<String> categories = ['Semua', 'Tugas & Akademik', 'Desain & Multimedia', 'Teknologi & IT', 'Penulisan & Konten', 'Jasa Rumah Tangga', 'Les & Bimbingan', 'Lainnya'];
   String _selectedCategory = 'Semua';
   List<JasaModel> _searchResults = [];
   bool _isLoading = true;
@@ -95,10 +95,10 @@ class _SearchScreenState extends State<SearchScreen> {
             padding: const EdgeInsets.symmetric(vertical: 12),
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
-              itemCount: categories.length,
+              itemCount: AppConstants.filterCategories.length,
               padding: const EdgeInsets.symmetric(horizontal: 16),
               itemBuilder: (context, index) {
-                final cat = categories[index];
+                final cat = AppConstants.filterCategories[index];
                 final isSelected = cat == _selectedCategory;
                 return Padding(
                   padding: const EdgeInsets.only(right: 8.0),

@@ -6,6 +6,7 @@ import 'package:kami_kerjain/models/jasa_model.dart';
 import 'package:kami_kerjain/services/auth_service.dart';
 import 'package:kami_kerjain/services/jasa_service.dart';
 import 'package:kami_kerjain/utils/colors.dart';
+import 'package:kami_kerjain/utils/constants.dart';
 import 'package:kami_kerjain/utils/helpers.dart';
 
 class TambahJasaScreen extends StatefulWidget {
@@ -31,16 +32,6 @@ class _TambahJasaScreenState extends State<TambahJasaScreen> {
   bool _isSaving = false;
   Uint8List? _newImageBytes;
   String? _newImageName;
-  
-  final List<String> _categories = [
-    'Tugas & Akademik',
-    'Desain & Multimedia',
-    'Teknologi & IT',
-    'Penulisan & Konten',
-    'Jasa Rumah Tangga',
-    'Les & Bimbingan',
-    'Lainnya'
-  ];
 
   final Map<String, String> _priceTypeLabels = {
     'starting_from': 'Mulai Dari (Harga Dinamis / Estimasi Awal)',
@@ -288,7 +279,7 @@ class _TambahJasaScreenState extends State<TambahJasaScreen> {
               DropdownButtonFormField<String>(
                 value: _selectedCategory,
                 decoration: const InputDecoration(labelText: 'Kategori', border: OutlineInputBorder()),
-                items: _categories.map((c) => DropdownMenuItem(value: c, child: Text(c))).toList(),
+                items: AppConstants.serviceCategories.map((c) => DropdownMenuItem(value: c, child: Text(c))).toList(),
                 onChanged: (val) => setState(() => _selectedCategory = val),
                 validator: (val) => val == null ? 'Pilih kategori' : null,
               ),
