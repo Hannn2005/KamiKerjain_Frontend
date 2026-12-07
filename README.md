@@ -1,5 +1,14 @@
 # KamiKerjain
 
+### Anggota Kelompok
+1. Farhan Ananda Muchti Harahap (241401062)
+2. Muaz Alfattah Fadhani (241401053)
+3. Marcello Frans Mardohae Pakpahani (241401104)
+
+---
+
+Aplikasi mobile marketplace jasa berbasis Flutter yang menghubungkan **Customer**, **Penyedia Jasa**, dan **Admin** dalam satu platform pemesanan layanan.
+
 Aplikasi mobile marketplace jasa berbasis Flutter yang menghubungkan **Customer**, **Penyedia Jasa**, dan **Admin** dalam satu platform pemesanan layanan.
 
 ## Fitur Utama
