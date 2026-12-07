@@ -9,8 +9,6 @@
 
 Aplikasi mobile marketplace jasa berbasis Flutter yang menghubungkan **Customer**, **Penyedia Jasa**, dan **Admin** dalam satu platform pemesanan layanan.
 
-Aplikasi mobile marketplace jasa berbasis Flutter yang menghubungkan **Customer**, **Penyedia Jasa**, dan **Admin** dalam satu platform pemesanan layanan.
-
 ## Fitur Utama
 
 - **Customer**
