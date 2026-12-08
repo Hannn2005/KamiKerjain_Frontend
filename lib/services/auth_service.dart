@@ -16,7 +16,7 @@ class AuthService {
   bool get isLoggedIn => currentUser != null;
   UserModel? get user => currentUser;
 
-  // ------------------------------------------------------------- sesi/akun
+  // sesi/akun
 
   /// Login. Melempar [ApiException] jika gagal (mis. email/password salah).
   Future<UserModel> login(String email, String password) async {
@@ -86,6 +86,7 @@ class AuthService {
     }
     return currentUser;
   }
+  
 
   /// Logout. State lokal selalu dibersihkan walaupun request gagal.
   Future<void> logout() async {
@@ -132,7 +133,7 @@ class AuthService {
     return updated;
   }
 
-  // ----------------------------------------------------------------- admin
+  // admin
 
   Future<List<UserModel>> getAllUsers() async {
     final res = await _api.get('/auth/users');
@@ -158,6 +159,12 @@ class AuthService {
   Future<void> deleteUser(String userId) async {
     await _api.delete('/auth/users/$userId');
   }
+
+  Future<UserModel> setUserActive(String userId, bool isActive) async {
+  final res = await _api.patch('/auth/users/$userId/active',
+      body: {'isActive': isActive});
+  return UserModel.fromMap(res['data'] as Map<String, dynamic>);
+}
 
   List<UserModel> _parseUsers(dynamic data) {
     final list = (data as List?) ?? const [];
