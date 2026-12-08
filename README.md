@@ -1,9 +1,12 @@
 # KamiKerjain
 
 ### Anggota Kelompok
-1. Farhan Ananda Muchti Harahap (241401062)
-2. Muaz Alfattah Fadhani (241401053)
-3. Marcello Frans Mardohae Pakpahani (241401104)
+
+| Nama | NIM | Nama Akun GitHub |
+|---|---|---|
+| Farhan Ananda Muchti Harahap | 241401062 | Hannn2005 |
+| Marcello Frans Mardohae Pakpahani | 241401104 | Marcello-FM |
+| Muaz Alfattah Fadhani | 241401053 | Muazzzz-Az |
 
 ---
 
