@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kami_kerjain/screens/chat_list_screen.dart';
 import 'package:kami_kerjain/screens/penyedia/penyedia_home_screen.dart';
 import 'package:kami_kerjain/screens/penyedia/kelola_jasa_screen.dart';
 import 'package:kami_kerjain/screens/penyedia/penyedia_booking_screen.dart';
@@ -19,6 +20,7 @@ class _PenyediaMainLayoutState extends State<PenyediaMainLayout> {
     const PenyediaHomeScreen(),
     const PenyediaBookingScreen(),
     const KelolaJasaScreen(),
+    const ChatListScreen(),
     const ProfileScreen(),
   ];
 
@@ -49,6 +51,10 @@ class _PenyediaMainLayoutState extends State<PenyediaMainLayout> {
           BottomNavigationBarItem(
             icon: Icon(Icons.work),
             label: 'Jasa Saya',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.chat),
+            label: 'Pesan',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.person),
