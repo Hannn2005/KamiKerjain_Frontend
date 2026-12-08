@@ -16,6 +16,7 @@ class UserModel {
   final double rating;
   final int totalReviews;
   final DateTime createdAt;
+  final bool isActive;     
 
   UserModel({
     required this.id,
@@ -35,6 +36,8 @@ class UserModel {
     this.rating = 0.0,
     this.totalReviews = 0,
     required this.createdAt,
+    this.isActive = true, 
+    
   });
 
   UserModel copyWith({
@@ -55,6 +58,7 @@ class UserModel {
     double? rating,
     int? totalReviews,
     DateTime? createdAt,
+    bool? isActive,
   }) {
     return UserModel(
       id: id ?? this.id,
@@ -74,6 +78,7 @@ class UserModel {
       rating: rating ?? this.rating,
       totalReviews: totalReviews ?? this.totalReviews,
       createdAt: createdAt ?? this.createdAt,
+      isActive: isActive ?? this.isActive,
     );
   }
 
@@ -96,6 +101,7 @@ class UserModel {
       'rating': rating,
       'totalReviews': totalReviews,
       'createdAt': createdAt.toIso8601String(),
+      'isActive': isActive, 
     };
   }
 
@@ -118,6 +124,7 @@ class UserModel {
       rating: map['rating']?.toDouble() ?? 0.0,
       totalReviews: map['totalReviews']?.toInt() ?? 0,
       createdAt: DateTime.parse(map['createdAt']).toLocal(),
+      isActive: map['isActive'] ?? true, 
     );
   }
 }
