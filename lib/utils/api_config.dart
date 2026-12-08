@@ -3,7 +3,7 @@
 class ApiConfig {
   static const String baseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'http://localhost:3000/api',
+    defaultValue: 'https://kami-kerjain-backend.vercel.app/api',
   );
 
   static const Duration timeout = Duration(seconds: 20);
