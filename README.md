@@ -12,6 +12,12 @@
 
 Aplikasi mobile marketplace jasa berbasis Flutter yang menghubungkan **Customer**, **Penyedia Jasa**, dan **Admin** dalam satu platform pemesanan layanan.
 
+## Download Aplikasi Release
+
+  ```
+    https://github.com/Hannn2005/KamiKerjain_Frontend/releases/tag/v1.0.0
+  ```
+
 ## Fitur Utama
 
 - **Customer**
@@ -39,18 +45,61 @@ Aplikasi mobile marketplace jasa berbasis Flutter yang menghubungkan **Customer*
 
 1. Pastikan dependensi terpasang:
 
-   ```bash
+   ```
    flutter pub get
    ```
 
 2. Jalankan aplikasi (default mengarah ke `http://localhost:3000/api`, atau sesuaikan `API_BASE_URL` saat run):
 
-   ```bash
+   ```
    flutter run --dart-define=API_BASE_URL=http://10.0.2.2:3000/api
    ```
 
 3. Jalankan pengujian:
 
-   ```bash
+   ```
    flutter test
    ```
+
+## Snapshot Aplikasi
+
+<p align="center">
+  <img src="assets/demo_app/snapshot 10.40.37.jpeg" width="24%" />
+  <img src="assets/demo_app/snapshot 10.40.37 (1).jpeg" width="24%" />
+  <img src="assets/demo_app/snapshot 10.40.37 (2).jpeg" width="24%" />
+</p>
+
+<p align="center">
+  <img src="assets/demo_app/snapshot 10.40.31.jpeg" width="24%" />
+  <img src="assets/demo_app/snapshot 10.40.31 (1).jpeg" width="24%" />
+  <img src="assets/demo_app/snapshot 10.40.31 (2).jpeg" width="24%" />
+  <img src="assets/demo_app/snapshot 10.40.32.jpeg" width="24%" />
+</p>
+
+<p align="center">
+  <img src="assets/demo_app/snapshot 10.40.32 (1).jpeg" width="24%" />
+  <img src="assets/demo_app/snapshot 10.40.32 (2).jpeg" width="24%" />
+  <img src="assets/demo_app/snapshot 10.40.33.jpeg" width="24%" />
+  <img src="assets/demo_app/snapshot 10.40.33 (1).jpeg" width="24%" />
+</p>
+
+<p align="center">
+  <img src="assets/demo_app/snapshot 10.40.33 (2).jpeg" width="24%" />
+  <img src="assets/demo_app/snapshot 10.40.33 (3).jpeg" width="24%" />
+  <img src="assets/demo_app/snapshot 10.40.34.jpeg" width="24%" />
+  <img src="assets/demo_app/snapshot 10.40.34 (1).jpeg" width="24%" />
+</p>
+
+<p align="center">
+  <img src="assets/demo_app/snapshot 10.40.34 (2).jpeg" width="24%" />
+  <img src="assets/demo_app/snapshot 10.40.35.jpeg" width="24%" />
+  <img src="assets/demo_app/snapshot 10.40.35 (1).jpeg" width="24%" />
+  <img src="assets/demo_app/snapshot 10.40.35 (2).jpeg" width="24%" />
+</p>
+
+<p align="center">
+  <img src="assets/demo_app/snapshot 10.40.35 (3).jpeg" width="24%" />
+  <img src="assets/demo_app/snapshot 10.40.36.jpeg" width="24%" />
+  <img src="assets/demo_app/snapshot 10.40.36 (1).jpeg" width="24%" />
+  <img src="assets/demo_app/snapshot 10.40.36 (2).jpeg" width="24%" />
+</p>
